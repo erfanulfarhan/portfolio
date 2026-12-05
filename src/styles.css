@@ -838,16 +838,20 @@
     height: 100%;
     padding: clamp(6.5rem, 16vh, 9rem) var(--gutter) 0;
   }
+  /* Every item has a dash in front, and the line starts 2.5rem early with that
+     strip clipped off, so the first item of each row shows none, however the
+     items wrap. */
   .hero__meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1.25rem;
-    margin: 0;
+    margin: 0 0 0 -2.5rem;
+    clip-path: inset(0 0 0 2.5rem);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--haze);
   }
-  .hero__meta span + span::before {
+  .hero__meta span::before {
     content: '';
     display: inline-block;
     width: 1.25rem;
@@ -860,8 +864,10 @@
     .hero__meta {
       flex-direction: column;
       gap: 0.2rem;
+      margin-left: 0;
+      clip-path: none;
     }
-    .hero__meta span + span::before {
+    .hero__meta span::before {
       display: none;
     }
   }
