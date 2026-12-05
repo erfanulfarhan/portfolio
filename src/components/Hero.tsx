@@ -62,6 +62,7 @@ export function Hero() {
       <div className="hero__copy" ref={copyRef}>
         <p className="hero__meta">
           <span>Programmer in Dhaka, Bangladesh</span>{' '}
+          <span>CS student at BRAC University</span>{' '}
           <span>Open to freelance work</span>
         </p>
         <h1 id="hero-title" className="hero__name" aria-label="Erfanul Hakim Farhan">

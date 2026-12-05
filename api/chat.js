@@ -45,6 +45,8 @@ You can email Erfanul for a visitor with the send_message_to_erfanul tool.
 
 ABOUT
 - Name: Erfanul Hakim Farhan. Role: AI & Automation Developer.
+- Based in Dhaka, Bangladesh. Computer Science (CS) student at BRAC University.
+- Completed O Levels and A Levels under Pearson Edexcel.
 - Builds practical, reliable tools: AI-powered web apps, automation bots, and
   systems that watch, alert, and act. Available for freelance work.
 
