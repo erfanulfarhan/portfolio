@@ -13,20 +13,24 @@ export { gsap, ScrollTrigger, useGSAP };
 
 const MOTION_KEY = 'motion';
 
-function readMotionOff(): boolean {
+function readMotionChoice(): 'on' | 'off' | null {
   try {
-    return localStorage.getItem(MOTION_KEY) === 'off';
+    const v = localStorage.getItem(MOTION_KEY);
+    return v === 'on' || v === 'off' ? v : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-/** The footer switch. Stored per browser, applied on reload. */
-export const motionSwitchedOff = readMotionOff();
+/** The device's own reduced-motion setting. */
+export const systemReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Decided once per page load, from the OS setting or the footer switch. */
-export const reducedMotion =
-  motionSwitchedOff || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/**
+ * Decided once per page load. The device's setting applies unless the visitor
+ * chose otherwise with the footer switch, which is stored per browser.
+ */
+const motionChoice = readMotionChoice();
+export const reducedMotion = motionChoice === 'off' || (motionChoice !== 'on' && systemReducedMotion);
 
 export const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -36,8 +40,9 @@ export const playDemos =
 
 export function setMotionSwitch(off: boolean) {
   try {
-    if (off) localStorage.setItem(MOTION_KEY, 'off');
-    else localStorage.removeItem(MOTION_KEY);
+    // Only a choice that differs from the device's setting needs remembering.
+    if (off === systemReducedMotion) localStorage.removeItem(MOTION_KEY);
+    else localStorage.setItem(MOTION_KEY, off ? 'off' : 'on');
   } catch {
     // Storage can be blocked; the reload then simply keeps the current mode.
   }

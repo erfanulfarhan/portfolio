@@ -122,7 +122,7 @@ function Code({ lines }: { lines: Line[] }) {
         >
           <span className="code__no" aria-hidden="true">
             {i + 1}
-          </span>
+          </span>{' '}
           <span className="code__text">
             {line.length === 0 ? ' ' : line.map((tok, j) => <span key={j} className={tok.c ? `tk-${tok.c}` : undefined}>{tok.t}</span>)}
           </span>
@@ -316,11 +316,11 @@ export function About() {
               </p>
               {readouts.map((r, j) => (
                 <p className="term__line term__out" key={r.label} style={{ '--j': j + 1 } as CSSProperties}>
-                  <span className="term__key">{r.label.toLowerCase()}</span>
+                  <span className="term__key">{r.label.toLowerCase()}</span>{' '}
                   <span className="term__val">
                     {r.value}
                     {r.unit}
-                  </span>
+                  </span>{' '}
                   <span className="term__note">{r.note}</span>
                 </p>
               ))}

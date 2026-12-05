@@ -61,13 +61,13 @@ export function Hero() {
 
       <div className="hero__copy" ref={copyRef}>
         <p className="hero__meta">
-          <span>Based in Bangladesh</span>
+          <span>Programmer in Dhaka, Bangladesh</span>{' '}
           <span>Open to freelance work</span>
         </p>
         <h1 id="hero-title" className="hero__name" aria-label="Erfanul Hakim Farhan">
           <span className="hero__line" aria-hidden="true">
             Erfanul
-          </span>
+          </span>{' '}
           <span className="hero__line" aria-hidden="true">
             Hak
             <span className="hero__i">
@@ -83,7 +83,7 @@ export function Hero() {
           <a className="btn btn--light" href="#work" onClick={toWork}>
             <span>See the work</span>
             <ArrowDown size={15} />
-          </a>
+          </a>{' '}
           <button type="button" className="btn btn--line" onClick={(e) => openChat(e.currentTarget)}>
             <Spark size={15} />
             <span>Ask my AI</span>

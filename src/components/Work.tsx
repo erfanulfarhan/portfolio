@@ -157,7 +157,7 @@ function Reel() {
               </button>
               <div className="frame__caption">
                 <p className="frame__meta">
-                  <span>EHF {i + 1}</span>
+                  <span>EHF {i + 1}</span>{' '}
                   <span className={`frame__status${s.live ? ' is-live' : ''}`}>{s.label}</span>
                 </p>
                 <h3 className="frame__name">{project.name}</h3>
@@ -249,11 +249,11 @@ function Roll() {
                       Live
                     </span>
                   )}
-                </span>
+                </span>{' '}
                 <span className="tile__no" aria-hidden="true">
                   EHF {i + 1}
-                </span>
-                <span className="tile__name">{project.name}</span>
+                </span>{' '}
+                <span className="tile__name">{project.name}</span>{' '}
                 <span className="tile__kind">
                   {project.kind}
                   {isLive(project) && <span className="sr-only">, live</span>}

@@ -1,9 +1,7 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { footerLinks } from '../data/site';
-import { finePointer, motionSwitchedOff, reducedMotion, scrollToTarget, setMotionSwitch } from '../lib/motion';
+import { finePointer, reducedMotion, scrollToTarget, setMotionSwitch, systemReducedMotion } from '../lib/motion';
 import { ArrowUp } from './Icons';
-
-const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * The big EHF. Pointing at it lights the letters from inside with a glow that
@@ -102,13 +100,12 @@ export function Footer() {
       </div>
       <div className="footer__fine">
         <p>&copy; {new Date().getFullYear()} Erfanul Hakim Farhan</p>
-        {systemReduced ? (
-          <p>Animations are off because your device asks for reduced motion.</p>
-        ) : (
-          <button type="button" className="footer__motion" onClick={() => setMotionSwitch(!motionSwitchedOff)}>
-            {motionSwitchedOff ? 'Turn animations back on' : 'Turn off animations'}
+        <p>
+          {reducedMotion && systemReducedMotion && <>Animations are off because your device asks for reduced motion. </>}
+          <button type="button" className="footer__motion" onClick={() => setMotionSwitch(!reducedMotion)}>
+            {reducedMotion ? 'Turn animations on' : 'Turn off animations'}
           </button>
-        )}
+        </p>
       </div>
     </footer>
   );
